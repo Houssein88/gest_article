@@ -1,0 +1,24 @@
+<h2>Liste des articles</h2>
+
+<a href="{% url 'ajouter_article' %}">Ajouter un article</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Titre</th>
+        <th>Contenu</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for a in articles %}
+    <tr>
+        <td>{{ a.titre }}</td>
+        <td>{{ a.contenu|slice:":60" }}...</td>
+        <td>{{ a.date_pub }}</td>
+        <td>
+            <a href="{% url 'modifier_article' a.id %}">Modifier</a> |
+            <a href="{% url 'supprimer_article' a.id %}">Supprimer</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

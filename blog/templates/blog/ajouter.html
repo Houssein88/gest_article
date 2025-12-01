@@ -1,0 +1,8 @@
+<h2>Ajouter un article</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Titre : <input type="text" name="titre"><br><br>
+    Contenu : <textarea name="contenu"></textarea><br><br>
+    <button type="submit">Publier</button>
+</form>
